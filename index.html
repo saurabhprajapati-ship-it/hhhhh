@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Interactive Study Companion - Class 12 Boards</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+</head>
+<body data-theme="royal">
+    <main class="app-shell">
+        <!-- Interactive Tech Grid Background -->
+        <div class="board-grid" aria-hidden="true"></div>
+
+        <!-- Left Vertical Icon Navigation Rail -->
+        <aside class="icon-rail" aria-label="Smart Study tools">
+            <div class="brand-orbit" aria-label="AI StudyCompanion">
+                <span>AI</span>
+            </div>
+
+            <button class="rail-button active" data-panel="dashboard-panel" title="Dashboard">
+                <i class="fas fa-th-large"></i>
+                <span class="rail-btn-label">Dashboard</span>
+            </button>
+
+            <button class="rail-button" data-panel="subjective-panel" title="Subjective Q&A Slides">
+                <i class="fas fa-file-alt"></i>
+                <span class="rail-btn-label">Q&A Slides</span>
+            </button>
+
+            <button class="rail-button" data-panel="quiz-panel" title="Interactive Quiz">
+                <i class="fas fa-question-circle"></i>
+                <span class="rail-btn-label">Quiz</span>
+            </button>
+
+            <button class="rail-button" data-panel="flashcard-panel" title="Revision Flashcards">
+                <i class="fas fa-clone"></i>
+                <span class="rail-btn-label">Flashcards</span>
+            </button>
+
+            <button class="rail-button" id="themeBtn" title="Change Theme" style="margin-top: auto;">
+                <i class="fas fa-palette"></i>
+                <span class="rail-btn-label">Theme</span>
+            </button>
+
+            <button id="fullscreenBtn" class="rail-button" title="Toggle Fullscreen">
+                <i class="fas fa-expand"></i>
+                <span class="rail-btn-label">Screen</span>
+            </button>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <section class="presentation">
+            <!-- Header bar -->
+            <header>
+                <div class="header-title">
+                    <h1 id="lesson-title-display">Electromagnetic Waves & Ray Optics Introduction</h1>
+                    <p>Hinglish & Hindi Interactive Study Tools</p>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">S</div>
+                    <span style="font-weight: 600;">Saurabh</span>
+                </div>
+            </header>
+
+            <!-- Central Presentation Card -->
+            <section class="board-card">
+                <article id="slideContent" class="board-content">
+                    
+                    <!-- PANEL 1: DASHBOARD (Welcome & Key Points) -->
+                    <div class="tab-panel active" id="dashboard-panel">
+                        <!-- Metrics Grid -->
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <span>Lecture Topics Progress</span>
+                                    <i class="fas fa-check-circle" style="color: #10b981;"></i>
+                                </div>
+                                <div class="metric-value">14 / 14</div>
+                                <div class="metric-footer">
+                                    <i class="fas fa-clock"></i> Lectures 1 & 2 Completed
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <span>Quiz Performance</span>
+                                    <i class="fas fa-trophy" style="color: #f59e0b;"></i>
+                                </div>
+                                <div class="metric-value" id="score-metric">0/0</div>
+                                <div class="metric-footer">
+                                    <i class="fas fa-sync-alt"></i> Live Score Tracker
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-header">
+                                    <span>Study Status Cards</span>
+                                    <i class="fas fa-star" style="color: #4facfe;"></i>
+                                </div>
+                                <div class="metric-value" id="progress-metric">0/14</div>
+                                <div class="metric-footer">
+                                    <i class="fas fa-chart-line"></i> Marked as Easy
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Welcome Banner -->
+                        <div style="background: linear-gradient(135deg, rgba(79,172,254,0.06) 0%, rgba(0,242,254,0.03) 100%); border: 1px solid rgba(79,172,254,0.15); padding: 30px; border-radius: 20px; margin-bottom: 30px; backdrop-filter: blur(8px);">
+                            <h2 style="font-size: 24px; font-weight: 800; color: #00f2fe; margin-bottom: 10px;">Saurabh, Welcome to your Ray Optics Study Workspace!</h2>
+                            <p style="line-height: 1.6; color: #94a3b8; margin-bottom: 15px;">
+                                Lecture 1 & 2 ke concepts ko behtar tarike se samajhne ke liye humne Split-Screen Q&A slides aur live visual experiments banaye hain. Left Sidebar se **Q&A Slides** par click karein aur interactive simulations ke sath padhai karein.
+                            </p>
+                            <div style="display: flex; gap: 10px;">
+                                <button class="action-btn" onclick="document.querySelector('[data-panel=subjective-panel]').click()">
+                                    <i class="fas fa-play"></i> Start Study Slides
+                                </button>
+                                <button class="action-btn" style="background: rgba(255,255,255,0.05); color: #fff; border: 1px solid rgba(255,255,255,0.1);" onclick="document.querySelector('[data-panel=quiz-panel]').click()">
+                                    <i class="fas fa-question-circle"></i> Try Practice Quiz
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Integrated Mirror Calculator Widget -->
+                        <div class="dashboard-calc-container" style="background: rgba(255, 255, 255, 0.01); border: 1px solid rgba(255, 255, 255, 0.04); border-radius: 20px; padding: 25px; backdrop-filter: blur(10px); margin-bottom: 30px;">
+                            <h3 style="font-size: 20px; font-weight: 700; color: #00f2fe; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-calculator"></i> 🧮 Ray Optics Mirror Calculator
+                            </h3>
+                            <p style="color: #94a3b8; font-size: 14px; margin-bottom: 20px;">
+                                Object Distance ($u$) aur Focal Length ($f$) enter karein taaki Image Distance ($v$), Magnification ($m$) aur unke signs step-by-step calculate ho sakein.
+                            </p>
+                            
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                                <div class="input-group">
+                                    <label style="color: #cbd5e1; font-weight: 600; display: block; margin-bottom: 8px;">Object Distance (u) in cm:</label>
+                                    <input type="number" id="dash-calc-u" value="-20" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: #fff;">
+                                </div>
+                                <div class="input-group">
+                                    <label style="color: #cbd5e1; font-weight: 600; display: block; margin-bottom: 8px;">Focal Length (f) in cm (Concave is -ve, Convex is +ve):</label>
+                                    <input type="number" id="dash-calc-f" value="-10" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: #fff;">
+                                </div>
+                            </div>
+                            
+                            <button class="action-btn" id="dash-calc-btn" style="width: 100%; padding: 12px; font-weight: 700;">Calculate Image Properties</button>
+                            
+                            <!-- Calculator Output -->
+                            <div id="dash-calc-result" style="margin-top: 20px; padding: 15px; border-radius: 12px; background: rgba(0,242,254,0.02); border: 1px dashed rgba(0,242,254,0.15); display: none;">
+                                <!-- Loaded dynamically by app.js -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-panel" id="subjective-panel">
+                        <!-- Split Screen Layout Grid -->
+                        <div class="split-screen-grid" style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 25px; height: calc(100vh - 160px); min-height: 550px;">
+                            
+                            <!-- Left Panel: Theory & Q&A -->
+                            <div class="theory-scroll-panel" style="overflow-y: auto; padding-right: 10px; display: flex; flex-direction: column; gap: 20px;">
+                                <div style="background: rgba(30, 30, 50, 0.2); border: 1px solid rgba(255, 255, 255, 0.03); border-radius: 16px; padding: 20px; backdrop-filter: blur(10px);">
+                                    <h2 style="font-size: 20px; font-weight: 800; color: #00f2fe; margin: 0; display: flex; align-items: center; gap: 8px;">
+                                        <i class="fas fa-file-alt"></i> Q&A Slide Desk
+                                    </h2>
+                                </div>
+                                
+                                <!-- Dynamic Question Card -->
+                                <div id="subjective-slide-container" style="display: flex; flex-direction: column; gap: 20px;">
+                                    <!-- Loaded dynamically by app.js -->
+                                </div>
+                            </div>
+                            
+                            <!-- Right Panel: Lab Experiment Simulator -->
+                            <div class="lab-simulation-panel" style="display: flex; flex-direction: column; gap: 15px; background: rgba(5,5,15,0.4); border: 1px solid rgba(255,255,255,0.03); border-radius: 20px; padding: 20px; backdrop-filter: blur(10px);">
+                                <h3 id="lab-title" style="color: #fff; font-size: 16px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px;">
+                                    <i class="fas fa-flask" style="color: #00f2fe;"></i> 🔬 Virtual Physics Lab
+                                </h3>
+                                
+                                <!-- Canvas drawing block -->
+                                <div style="flex-grow: 1; display: flex; align-items: center; justify-content: center; background: #04060e; border-radius: 14px; border: 1px solid rgba(255,255,255,0.05); overflow: hidden; position: relative; min-height: 350px;">
+                                    <canvas id="ray-optics-canvas" width="580" height="400" style="display: block; width: 100%; height: 100%; background: #04060e;"></canvas>
+                                </div>
+                                
+                                <!-- Active controls container -->
+                                <div id="lab-controls-container" style="display: flex; flex-direction: column; gap: 10px; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.02);">
+                                    <!-- Controls loaded dynamically by app.js depending on the active slide's topic -->
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+
+                    <div class="tab-panel" id="quiz-panel">
+                        <div class="quiz-container" id="quiz-card">
+                            <div class="quiz-header">
+                                <div class="quiz-subject">PHYSICS - MULTIPLE CHOICE QUESTIONS</div>
+                                <div class="quiz-progress">Question <span id="current-q">1</span> of <span id="total-q">5</span></div>
+                            </div>
+                            
+                            <div class="question-text">Question text will load here...</div>
+                            
+                            <div class="options-list">
+                                <!-- Option buttons loaded dynamically by app.js -->
+                            </div>
+
+                            <div class="feedback-container">
+                                <div class="feedback-header">
+                                    <i class="fas fa-check-circle"></i> Correct!
+                                </div>
+                                <div class="feedback-explanation">Explanation text will load here...</div>
+                            </div>
+
+                            <div class="quiz-footer">
+                                <button class="action-btn" id="quiz-action-btn" disabled>Submit Answer</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PANEL 4: REVISION FLASHCARDS -->
+                    <div class="tab-panel" id="flashcard-panel">
+                        <div style="background: rgba(30, 30, 50, 0.2); border: 1px solid rgba(255, 255, 255, 0.03); border-radius: 16px; padding: 20px; margin-bottom: 25px; backdrop-filter: blur(10px);">
+                            <h2 style="font-size: 22px; font-weight: 800; color: #00f2fe; margin-bottom: 5px;">
+                                <i class="fas fa-clone"></i> 3D Revision Flashcards
+                            </h2>
+                            <p style="color: #64748b; font-size: 14px; margin: 0;">
+                                क्लिक करके कार्ड को 3D फ्लिप करें और फॉर्मूला या परिभाषा का रिवीजन करें। कार्ड पर अपनी पकड़ के अनुसार Easy, Medium, या Hard मार्क करें।
+                            </p>
+                        </div>
+
+                        <div class="flashcard-container-wrapper" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;">
+                            <!-- The 3D Flipping Card -->
+                            <div class="flashcard-scene">
+                                <div class="flashcard-card" id="active-flashcard">
+                                    <div class="flashcard-face flashcard-front">
+                                        <div class="card-inner-content">
+                                            <span class="card-tag">QUESTION / TERM</span>
+                                            <h3 id="card-front-text">Loading card...</h3>
+                                            <p class="click-hint"><i class="fas fa-sync-alt"></i> Click to reveal answer</p>
+                                        </div>
+                                    </div>
+                                    <div class="flashcard-face flashcard-back">
+                                        <div class="card-inner-content">
+                                            <span class="card-tag">ANSWER / EXPLANATION</span>
+                                            <p id="card-back-text" style="font-size: 15px; line-height: 1.6;">Loading answer...</p>
+                                            <div class="flashcard-rating" style="display: flex; gap: 10px; margin-top: 15px; justify-content: center; width: 100%;">
+                                                <button class="diff-btn easy" data-status="easy" style="background: rgba(16, 185, 129, 0.1); border: 1px solid var(--success); color: var(--success); padding: 5px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 700; transition: all 0.2s ease;">🟢 Easy</button>
+                                                <button class="diff-btn medium" data-status="medium" style="background: rgba(245, 158, 11, 0.1); border: 1px solid var(--warning); color: var(--warning); padding: 5px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 700; transition: all 0.2s ease;">🟡 Medium</button>
+                                                <button class="diff-btn hard" data-status="hard" style="background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); color: var(--danger); padding: 5px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 700; transition: all 0.2s ease;">🔴 Hard</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Flashcard Navigation Controls -->
+                            <div style="display: flex; align-items: center; gap: 20px; margin-top: 10px;">
+                                <button id="prev-card-btn" class="nav-button" style="padding: 8px 18px; font-size: 13px;">Previous</button>
+                                <span style="font-size: 14px; font-weight: 800; color: var(--muted);"><span id="current-card-num">1</span> of <span id="total-cards-num">5</span></span>
+                                <button id="next-card-btn" class="nav-button" style="padding: 8px 18px; font-size: 13px;">Next</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                </article>
+            </section>
+
+            <!-- Slide Controller Footer (controls Subjective Q&A slide deck) -->
+            <footer class="controls">
+                <button id="prevBtn" class="nav-button" disabled>Previous</button>
+                <div class="progress-shell" aria-hidden="true">
+                    <span id="progressFill"></span>
+                </div>
+                <div id="footerMeter">1/1</div>
+                <button id="nextBtn" class="nav-button" disabled>Next</button>
+            </footer>
+        </section>
+    </main>
+
+    <!-- Floating Quick-Formula Sheet Button & Overlay (Option B) -->
+    <button id="floatingFormulaBtn" title="Quick Formula Cheat Sheet" style="position: fixed; bottom: 25px; right: 25px; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%); border: none; color: #fff; font-size: 22px; cursor: pointer; box-shadow: 0 8px 32px rgba(0, 242, 254, 0.3); z-index: 1000; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+        <i class="fas fa-calculator"></i>
+    </button>
+    
+    <div id="formulaOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.7); backdrop-filter: blur(10px); z-index: 999; align-items: center; justify-content: center;">
+        <div style="background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; width: 90%; max-width: 600px; padding: 30px; box-shadow: 0 24px 64px rgba(0,0,0,0.5); position: relative; max-height: 80vh; overflow-y: auto;">
+            <button id="closeFormulaOverlay" style="position: absolute; top: 20px; right: 20px; background: transparent; border: none; color: #94a3b8; font-size: 20px; cursor: pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 style="font-size: 22px; font-weight: 800; color: #00f2fe; margin-bottom: 5px; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-book-open"></i> Formula & Constants Cheat Sheet
+            </h3>
+            <p style="color: #64748b; font-size: 13.5px; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px;">
+                Click on any link to jump directly to its Q&A slide.
+            </p>
+            <div id="formulaOverlayList" style="display: flex; flex-direction: column; gap: 15px; color: #cbd5e1;">
+                <!-- Populated dynamically by app.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="lesson_data.js?v=4"></script>
+    <script src="app.js?v=4"></script>
+</body>
+</html>
